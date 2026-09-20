@@ -1,26 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="cn.itcast.demo.service.mapper.teacherMapper">
-    <insert id="newExam" useGeneratedKeys="true" keyProperty="id">
-        insert into exam (name, teacher, teacher_id, course_id, class_id,
-        start_time, end_time, location, remark, status,
-        create_time, update_time, duration, total_score,
-        show_answer, anti_cheat, paper_id)
-        values (#{name}, #{teacher}, #{teacherId}, #{courseId}, #{classId},
-        #{startTime}, #{endTime}, #{location}, #{remark}, #{status},
-        #{createTime}, #{updateTime}, #{duration}, #{totalScore},
-        #{showAnswer}, #{antiCheat}, #{paperId})
-    </insert>
-    <insert id="newPaper" parameterType="cn.itcast.demo.pojo.entity.Paper">
-        insert into paper (name, description, create_time, update_time, delete_time, status, total_score, course_id)
-        values (#{name}, #{description}, #{createTime}, #{updateTime}, #{deleteTime}, #{status}, #{totalScore}, #{courseId})
-    </insert>
 
-    <insert id="newQuestion" parameterType="cn.itcast.demo.pojo.entity.Question">
-        insert into question (content, option_a, option_b, option_c, option_d, answer, score, difficulty, analysis, creator, create_time, update_time, delete_time, status, version, remark)
-        values (#{content}, #{optionA}, #{optionB}, #{optionC}, #{optionD}, #{answer}, #{score}, #{difficulty}, #{analysis}, #{creator}, #{createTime}, #{updateTime}, #{deleteTime}, #{status}, #{version}, #{remark})
-    </insert>
-    <update id="updateExam" parameterType="cn.itcast.demo.pojo.entity.exam">
+
+    <!-- 编辑考试 -->
+    <update id="editExam" parameterType="cn.itcast.demo.pojo.entity.exam">
         update exam
         <set>
             <if test="name != null">name = #{name},</if>
@@ -33,73 +17,13 @@
             <if test="location != null">location = #{location},</if>
             <if test="remark != null">remark = #{remark},</if>
             <if test="status != null">status = #{status},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="duration != null">duration = #{duration},</if>
             <if test="totalScore != null">total_score = #{totalScore},</if>
             <if test="showAnswer != null">show_answer = #{showAnswer},</if>
             <if test="antiCheat != null">anti_cheat = #{antiCheat},</if>
-            <if test="paperId != null">paper_id = #{paperId}</if>
+            <if test="paperId != null">paper_id = #{paperId},</if>
+            update_time = now()
         </set>
         where id = #{id}
     </update>
-    <update id="updatePaper" parameterType="cn.itcast.demo.pojo.entity.Paper">
-        update paper
-        <set>
-            <if test="name != null">name = #{name},</if>
-            <if test="description != null">description = #{description},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="deleteTime != null">delete_time = #{deleteTime},</if>
-            <if test="status != null">status = #{status},</if>
-            <if test="totalScore != null">total_score = #{totalScore},</if>
-            <if test="courseId != null">course_id = #{courseId}</if>
-        </set>
-        where id = #{id}
-    </update>
-    <update id="updateQuestion" parameterType="cn.itcast.demo.pojo.entity.Question">
-        update question
-        <set>
-            <if test="content != null">content = #{content},</if>
-            <if test="optionA != null">option_a = #{optionA},</if>
-            <if test="optionB != null">option_b = #{optionB},</if>
-            <if test="optionC != null">option_c = #{optionC},</if>
-            <if test="optionD != null">option_d = #{optionD},</if>
-            <if test="answer != null">answer = #{answer},</if>
-            <if test="score != null">score = #{score},</if>
-            <if test="difficulty != null">difficulty = #{difficulty},</if>
-            <if test="analysis != null">analysis = #{analysis},</if>
-            <if test="creator != null">creator = #{creator},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="deleteTime != null">delete_time = #{deleteTime},</if>
-            <if test="status != null">status = #{status},</if>
-            <if test="version != null">version = #{version},</if>
-            <if test="remark != null">remark = #{remark}</if>
-        </set>
-        where id = #{id}
-    </update>
-    <select id="queryExam" resultType="java.lang.Object" parameterType="cn.itcast.demo.pojo.entity.exam">
-       select *from exam
-        <where>
-            <if test="id != null">id = #{id}</if>
-            <if test="name != null">name = #{name}</if>
-        </where>
-    </select>
-    <select id="queryPaper" resultType="java.lang.Object" parameterType="cn.itcast.demo.pojo.entity.Paper">
-        select *from paper
-        <where>
-            <if test="id != null">id = #{id}</if>
-            <if test="name != null">name = #{name}</if>
-        </where>
-    </select>
-    <select id="queryQuestion" resultType="java.lang.Object"
-            parameterType="cn.itcast.demo.pojo.entity.Question">
-        select *from question
-        <where>
-            <if test="id != null">id = #{id}</if>
-            <if test="content != null">content = #{content}</if>
-        </where>
-    </select>
-
 </mapper>
