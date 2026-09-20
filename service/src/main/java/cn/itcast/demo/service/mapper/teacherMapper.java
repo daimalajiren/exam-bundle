@@ -1,13 +1,9 @@
 package cn.itcast.demo.service.mapper;
 
-import cn.itcast.demo.pojo.entity.Paper;
-import cn.itcast.demo.pojo.entity.Question;
-import cn.itcast.demo.pojo.entity.exam;
-import cn.itcast.demo.pojo.entity.paperQuestion;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Update;
+import cn.itcast.demo.pojo.entity.*;
+import org.apache.ibatis.annotations.*;
+
+import java.util.List;
 
 @Mapper
 public interface teacherMapper {
@@ -44,5 +40,29 @@ public interface teacherMapper {
     void updateQuestion(Question question);
 
     Object queryExam(exam exam);
+
+    Object queryPaper(Paper paper);
+
+    Object queryQuestion(Question question);
+    @Select("SELECT COUNT(*) FROM exam")
+    int numberOfExam();
+    @Select("SELECT * FROM exam")
+    List<exam> queryAllExam();
+    @Select("SELECT * FROM paper")
+    List<Paper> queryAllPaper();
+    @Select("SELECT * FROM question")
+    List<Question> queryAllQuestion();
+    @Select("SELECT * FROM paper WHERE exam_id = #{id}")
+    List<Paper> queryExamAllPaper(exam exam);
+    @Select("SELECT * FROM question WHERE paper_id = #{id}")
+    List<Question> queryPaperAllQuestion(Paper paper);
+    @Select("SELECT * FROM exam WHERE teacher_id = #{id}")
+    List<exam> queryTeacherAllExam(int id);
+    @Select("SELECT * FROM paper WHERE teacher_id = #{id}")
+    List<Paper> queryTeacherAllPaper(int id);
+    @Insert(
+            "INSERT INTO student (id, name, password, teacher_id) VALUES (#{id}, #{name}, #{password}, #{teacherId})"
+    )
+    void addStudent(student student);
 }
 

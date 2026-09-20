@@ -1,10 +1,8 @@
 package cn.itcast.demo.service.controller;
 
+import cn.itcast.demo.examcommon.result.PageResult;
 import cn.itcast.demo.examcommon.result.Result;
-import cn.itcast.demo.pojo.entity.Paper;
-import cn.itcast.demo.pojo.entity.Question;
-import cn.itcast.demo.pojo.entity.exam;
-import cn.itcast.demo.pojo.entity.paperQuestion;
+import cn.itcast.demo.pojo.entity.*;
 import cn.itcast.demo.service.service.teacherService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -124,59 +122,74 @@ public class teacherController {
         log.info("查询题目");
         return Result.success(teacherService.queryQuestion(question));
     }
-    //16.查询所有考试
-    @PutMapping("/queryAllExam")
-    public Result queryAllExam(){
-        log.info("查询所有考试");
-        return Result.success(teacherService.queryAllExam());
-    }
-    //17.查询所有试卷
-    @PutMapping("/queryAllPaper")
-    public Result queryAllPaper(){
-        log.info("查询所有试卷");
-        return Result.success(teacherService.queryAllPaper());
-    }
-    //18.查询所有题目
-    @PutMapping("/queryAllQuestion")
-    public Result queryAllQuestion(){
-        log.info("查询所有题目");
-        return Result.success(teacherService.queryAllQuestion());
-    }
-    //19.查询某个考试的所有试卷
-    @PutMapping("/queryExamAllPaper")
-    public Result queryExamAllPaper(exam exam){
-        log.info("查询某个考试的所有试卷");
-        return Result.success(teacherService.queryExamAllPaper(exam));
-    }
-    //20.查询某个试卷的所有题目
-    @PutMapping("/queryPaperAllQuestion")
-    public Result queryPaperAllQuestion(Paper paper){
-        log.info("查询某个试卷的所有题目");
-        return Result.success(teacherService.queryPaperAllQuestion(paper));
-    }
-    //21.查询某个考试的所有题目
-    @PutMapping("/queryExamAllQuestion")
-    public Result queryExamAllQuestion(exam exam){
-        log.info("查询某个考试的所有题目");
-        return Result.success(teacherService.queryExamAllQuestion(exam));
-    }
-    //22.查询某个教师的所有考试
-    @PutMapping("/queryTeacherAllExam")
-    public Result queryTeacherAllExam(exam exam){
-        log.info("查询某个教师的所有考试");
-        return Result.success(teacherService.queryTeacherAllExam(exam));
-    }
-    //23.查询某个教师的所有试卷
-    @PutMapping("/queryTeacherAllPaper")
-    public Result queryTeacherAllPaper(Paper paper){
-        log.info("查询某个教师的所有试卷");
-        return Result.success(teacherService.queryTeacherAllPaper(paper));
-    }
-    //24.查询某个教师的所有题目
-    @PutMapping("/queryTeacherAllQuestion")
-    public Result queryTeacherAllQuestion(Question question){
-        log.info("查询某个教师的所有题目");
-        return Result.success(teacherService.queryTeacherAllQuestion(question));
+//    //16.分页查询考试
+//    @PutMapping("/queryAllExam")
+//    public Result<PageResult> queryAllExam(){
+//        log.info("查询所有考试");
+//        PageResult pageResult = teacherService.queryAllExam();
+//        return Result.success(pageResult);
+//    }
+//    //17.分页查询试卷
+//    @PutMapping("/queryAllPaper")
+//    public Result queryAllPaper(){
+//        log.info("查询所有试卷");
+//        PageResult pageResult = teacherService.queryAllPaper();
+//        return Result.success(pageResult);
+//    }
+//    //18.分页查询题目
+//    @PutMapping("/queryAllQuestion")
+//    public Result queryAllQuestion(){
+//        log.info("查询所有题目");
+//        PageResult pageResult = teacherService.queryAllQuestion();
+//        return Result.success(pageResult);
+//    }
+//    //19.分页查询某个考试的所有试卷
+//    @PutMapping("/queryExamAllPaper")
+//    public Result queryExamAllPaper(exam exam){
+//        log.info("查询某个考试的所有试卷");
+//        PageResult pageResult = teacherService.queryExamAllPaper(exam);
+//        return Result.success(pageResult);
+//    }
+//    //20.分页查询某个试卷的所有题目
+//    @PutMapping("/queryPaperAllQuestion")
+//    public Result queryPaperAllQuestion(Paper paper){
+//        log.info("查询某个试卷的所有题目");
+//        PageResult pageResult = teacherService.queryPaperAllQuestion(paper);
+//        return Result.success(pageResult);
+//    }
+//    //21.分页查询某个教师的所有考试
+//    @PutMapping("/queryTeacherAllExam")
+//    public Result queryTeacherAllExam(teacher teacher){
+//        log.info("分页查询某个教师的所有考试");
+//        PageResult pageResult = teacherService.queryTeacherAllExam(teacher.getId());
+//        return Result.success(pageResult);
+//    }
+//
+//
+//    //23.查询某个教师的所有试卷
+//    @PutMapping("/queryTeacherAllPaper")
+//    public Result queryTeacherAllPaper(teacher teacher){
+//        log.info("查询某个教师的所有试卷");
+//        PageResult pageResult = teacherService.queryTeacherAllPaper(teacher.getId());
+//        return Result.success(pageResult);
+//    }
+//    //24.查询某个教师的所有题目
+//    @PutMapping("/queryTeacherAllQuestion")
+//    public Result queryTeacherAllQuestion(teacher teacher){
+//        log.info("查询某个教师的所有题目");
+//        PageResult pageResult = teacherService.queryTeacherAllQuestion(teacher.getId());
+//        return Result.success(pageResult);
+//    }
+
+
+
+
+//添加学生
+    @PutMapping("/addStudent")
+    public Result addStudent(student student){
+        log.info("添加学生");
+        teacherService.addStudent(student);
+        return Result.success();
     }
 
 }

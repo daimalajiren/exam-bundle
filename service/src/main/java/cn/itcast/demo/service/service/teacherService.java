@@ -1,9 +1,7 @@
 package cn.itcast.demo.service.service;
 
-import cn.itcast.demo.pojo.entity.Paper;
-import cn.itcast.demo.pojo.entity.Question;
-import cn.itcast.demo.pojo.entity.exam;
-import cn.itcast.demo.pojo.entity.paperQuestion;
+import cn.itcast.demo.examcommon.result.PageResult;
+import cn.itcast.demo.pojo.entity.*;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,4 +34,24 @@ public interface teacherService {
     void updateQuestion(Question question);
 
     Object queryExam(exam exam);
+
+    Object queryPaper(Paper paper);
+
+    Object queryQuestion(Question question);
+
+    PageResult queryAllExam();
+
+    PageResult queryAllPaper();
+
+    PageResult queryAllQuestion();
+
+    PageResult queryExamAllPaper(exam exam);
+
+    PageResult queryPaperAllQuestion(Paper paper);
+
+    PageResult queryTeacherAllExam(int id);
+
+    PageResult queryTeacherAllPaper(int id);
+
+    void addStudent(student student);
 }
