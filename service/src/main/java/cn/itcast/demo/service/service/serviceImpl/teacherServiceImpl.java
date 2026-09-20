@@ -22,7 +22,7 @@ public class teacherServiceImpl implements teacherService {
     public void newExam() {
 
         teacherMapper.newExam();
-        log.info("新建考试")
+        log.info("新建考试");
     }
 // 编辑考试
     @Override
