@@ -23,6 +23,6 @@ public class exam {
     private Integer totalScore;
     private Integer showAnswer;//是否显示答案
     private Integer antiCheat;//是否开启作弊检测
-    private Integer paperId;
-
+    private Integer remind_15;//考试剩余15分钟提醒 0未提醒 1已提醒
+    private Integer before_10;//考试开始前10分钟提醒 0未提醒 1已提醒
 }

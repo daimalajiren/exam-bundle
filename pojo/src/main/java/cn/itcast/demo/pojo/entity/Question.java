@@ -1,27 +1,21 @@
 package cn.itcast.demo.pojo.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Question {
     private Integer id;
-    private String content;//文本
-    private String optionA;
-    private String optionB;
-    private String optionC;
-    private String optionD;
+    private Integer examId; //所属考试id
+    private String title;
+    private Integer type;
+    private String options;
     private String answer;
     private Integer score;
-    private Integer difficulty;
-    private String analysis;//解析
-    private String creator;
-    private LocalDateTime createTime;
-    private LocalDateTime updateTime;
-    private LocalDateTime deleteTime;
-    private Integer status;
-    //@Version  乐观锁注解
-    private Integer version;
-    private String remark;
+    private Integer sort;
 }
