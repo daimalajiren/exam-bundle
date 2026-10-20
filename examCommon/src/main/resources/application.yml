@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: examCommon
+login:
+  jwt:
+    secret-key: examSystemFirstAdminSecretKey123456
+    ttl: 7200000
+    token-name: token
