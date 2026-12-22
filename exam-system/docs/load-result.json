@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux",
+    "server": "Threaded WSGI development server",
+    "network": "local loopback, distinct source IPs",
+    "upload_bytes": 65536
+  },
+  "student_sessions": 501,
+  "distinct_bound_ips": 501,
+  "login_workers": 64,
+  "login_seconds": 2.36,
+  "simultaneous_submitters": 200,
+  "submission_success": 200,
+  "verified_downloads": 200,
+  "total_file_bytes": 13107200,
+  "submit_wall_seconds": 1.681,
+  "latency_mean_ms": 1248.19,
+  "latency_p95_ms": 1578.74,
+  "latency_max_ms": 1603.19,
+  "limitation": "One burst on loopback with 64KiB per upload; not a sustained LAN/production capacity certification"
+}
